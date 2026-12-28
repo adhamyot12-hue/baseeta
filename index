@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769d2">
+<title>Baseeta - منصة التعليم</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --blue:#1769d2;
+ --blue2:#4298f4;
+ --bg:#f4f7fc;
+ --text:#17243b;
+ --muted:#718096;
+ --border:#e5edf8;
+ --white:#fff;
+}
+body{
+ font-family:Tahoma,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+
+.app-header{
+ height:65px;background:white;display:flex;align-items:center;
+ justify-content:space-between;padding:0 18px;
+ box-shadow:0 2px 12px #10264b0b;
+ position:sticky;top:0;z-index:20;
+}
+.brand{font-size:25px;font-weight:bold;color:var(--blue)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.notify-btn{position:relative;width:42px;height:42px;border-radius:12px;background:#edf4ff;color:var(--blue);font-size:21px}
+.notify-count{position:absolute;top:-5px;left:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#e53935;color:#fff;font-size:11px;font-weight:bold;display:none;align-items:center;justify-content:center;border:2px solid #fff}
+.notification-item{border:1px solid var(--border);border-radius:13px;padding:13px;margin:10px 0;cursor:pointer;background:#fff}
+.notification-item.unread{background:#f0f6ff;border-color:#c9defb}
+.notification-item h3{font-size:14px;margin-bottom:6px;color:#17243b}
+.notification-item p{font-size:12px;line-height:1.8;color:#64748b}
+.notification-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;color:#8290a4}
+.notify-empty{text-align:center;padding:35px 10px;color:#8290a4;font-size:13px}
+.menu-btn,.icon-btn{
+ width:42px;height:42px;border-radius:12px;
+ background:#edf4ff;color:var(--blue);font-size:23px;
+}
+.user-name{font-size:13px;color:#526078;max-width:130px;overflow:hidden}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+.sidebar{
+ width:245px;background:white;padding:20px 14px;
+ border-left:1px solid var(--border);
+ flex-shrink:0;
+}
+.side-title{font-size:12px;color:#91a0b5;margin:8px 12px 15px}
+.side-link{
+ width:100%;display:flex;align-items:center;gap:12px;
+ padding:14px;border-radius:12px;background:transparent;
+ color:#526078;text-align:right;font-size:15px;margin-bottom:7px;
+}
+.side-link.active,.side-link:hover{
+ background:#eaf3ff;color:var(--blue);font-weight:bold;
+}
+.side-icon{font-size:20px;width:25px;text-align:center}
+.main{flex:1;min-width:0;padding:25px;max-width:1250px;margin:auto;width:100%}
+.page-title{font-size:25px;margin-bottom:8px}
+.page-subtitle{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:23px}
+.welcome{
+ background:linear-gradient(120deg,#1259b9,#4298f4);
+ color:white;padding:28px;border-radius:20px;margin-bottom:23px;
+ position:relative;overflow:hidden;
+}
+.welcome h1{font-size:25px;margin-bottom:10px}
+.welcome p{line-height:1.9;color:#e7f2ff}
+.welcome .welcome-mark{
+ position:absolute;left:22px;top:12px;font-size:65px;opacity:.14
+}
+.section{background:white;border:1px solid var(--border);
+ border-radius:17px;padding:20px;margin-bottom:20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:16px}
+.section-head h2{font-size:18px;color:#1c3760}
+.text-btn{background:transparent;color:var(--blue);font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
+.course-card{
+ background:white;border:1px solid var(--border);border-radius:15px;
+ overflow:hidden;transition:.2s;
+}
+.course-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px #1769d21a}
+.course-cover{
+ height:130px;background:linear-gradient(135deg,#1769d2,#8bc4ff);
+ display:flex;align-items:center;justify-content:center;color:white;
+ font-size:35px;overflow:hidden;
+}
+.course-cover img{width:100%;height:100%;object-fit:cover}
+.course-content{padding:15px}
+.course-content h3{font-size:16px;color:#1769d2;margin-bottom:8px}
+.course-content p{font-size:13px;line-height:1.8;color:#64748b;min-height:42px}
+.course-meta{display:flex;justify-content:space-between;gap:7px;
+ font-size:11px;color:#718096;margin:10px 0}
+.primary,.secondary,.danger{
+ padding:11px 15px;border-radius:10px;font-weight:bold;
+}
+.primary{background:var(--blue);color:white}
+.primary:hover{background:#1056b3}
+.secondary{background:#eaf3ff;color:var(--blue)}
+.danger{background:#fff0f0;color:#bd3030}
+.full{width:100%}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.stat-card{background:#f5f8ff;border:1px solid #e4edfa;border-radius:14px;padding:17px}
+.stat-icon{font-size:24px;margin-bottom:10px}
+.stat-label{font-size:13px;color:#64748b}
+.stat-number{font-size:25px;color:var(--blue);font-weight:bold;margin-top:8px}
+.stat-number small{font-size:13px;color:#718096}
+.empty{
+ text-align:center;padding:30px 15px;color:#8190a5;
+ background:#f8faff;border-radius:13px;line-height:2;
+}
+.empty-icon{font-size:35px;margin-bottom:8px}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field-box{background:#f7f9fd;border:1px solid var(--border);
+ border-radius:12px;padding:13px}
+.field-box small{display:block;color:#8290a4;margin-bottom:7px;font-size:12px}
+.field-box strong{font-size:14px;overflow-wrap:anywhere}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,select,textarea{
+ width:100%;padding:12px;border:1px solid #d8e2f0;
+ border-radius:10px;background:white;font-size:14px;outline:none;
+}
+textarea{resize:vertical;min-height:110px;line-height:1.8}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+.form-group{margin-bottom:12px}
+.modal{
+ display:none;position:fixed;inset:0;background:#06152c99;
+ z-index:50;align-items:center;justify-content:center;padding:15px;
+}
+.modal-box{
+ background:white;width:100%;max-width:450px;padding:23px;
+ border-radius:18px;max-height:90vh;overflow:auto;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.modal-head h2{color:var(--blue);font-size:20px}
+.close-btn{background:#edf1f7;border-radius:9px;padding:8px 12px}
+.message{padding:12px;border-radius:10px;margin-top:12px;font-size:13px;line-height:1.8;display:none}
+.success{background:#e9f9ef;color:#16713a}
+.error{background:#fff0f0;color:#b42318}
+.badge{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#eaf3ff;color:#1769d2;font-size:11px;
+}
+.progress{height:7px;background:#e7edf6;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:#3289ee;border-radius:20px}
+footer{text-align:center;padding:25px;color:#91a0b5;font-size:12px}
+.mobile-overlay{display:none}
+
+/* أيقونة الدعم الفني */
+.support-float{
+ position:fixed;
+ left:18px;
+ bottom:18px;
+ z-index:45;
+ width:58px;
+ height:58px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#1769d2,#4298f4);
+ color:white;
+ font-size:27px;
+ box-shadow:0 5px 20px #1769d255;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border:3px solid white;
+ transition:.2s;
+}
+.support-float:hover{transform:scale(1.07)}
+.support-float:active{transform:scale(.95)}
+
+.support-ticket{
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:14px;
+ margin-bottom:12px;
+ background:#fff;
+}
+.support-ticket-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:9px;
+}
+.support-ticket h3{
+ font-size:14px;
+ color:#1c3760;
+ margin-bottom:7px;
+}
+.support-ticket p{
+ font-size:12px;
+ color:#718096;
+ line-height:1.7;
+}
+.ticket-status{
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:11px;
+ white-space:nowrap;
+ background:#fff4dc;
+ color:#a66a00;
+}
+.ticket-status.inprogress{background:#eaf3ff;color:#1769d2}
+.ticket-status.resolved{background:#e9f9ef;color:#16713a}
+.ticket-status.closed{background:#f0f1f4;color:#687386}
+.support-message{
+ max-width:85%;
+ padding:11px 13px;
+ border-radius:13px;
+ margin:10px 0;
+ font-size:13px;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+.support-message.student{
+ background:#eaf3ff;
+ color:#174d91;
+ margin-right:auto;
+}
+.support-message.admin{
+ background:#f0f3f8;
+ color:#334155;
+ margin-left:auto;
+}
+.support-message small{
+ display:block;
+ font-size:10px;
+ opacity:.7;
+ margin-top:5px;
+}
+.support-chat{
+ background:#f8faff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:12px;
+ max-height:350px;
+ overflow-y:auto;
+ margin-bottom:13px;
+}
+.support-chat-empty{
+ text-align:center;
+ padding:25px 10px;
+ color:#8190a5;
+ font-size:13px;
+}
+.support-note{
+ font-size:12px;
+ color:#718096;
+ line-height:1.8;
+ margin-bottom:12px;
+}
+
+@media(max-width:760px){
+ .sidebar{
+  position:fixed;right:0;top:65px;bottom:0;z-index:30;
+  width:260px;transform:translateX(105%);transition:.25s;
+  box-shadow:-10px 0 30px #10264b15;
+ }
+ .sidebar.open{transform:translateX(0)}
+ .mobile-overlay.show{
+  display:block;position:fixed;inset:65px 0 0;
+  background:#06152c66;z-index:25;
+ }
+ .main{padding:17px 12px}
+ .welcome{padding:23px 18px}
+ .welcome h1{font-size:21px}
+ .profile-grid,.form-grid{grid-template-columns:1fr}
+ .page-title{font-size:22px}
+ .support-float{left:14px;bottom:14px;width:55px;height:55px}
+}
+@media(max-width:390px){
+ .stats-grid{grid-template-columns:1fr}
+ .user-name{display:none}
+}
+
+/* بطاقة الطالب الرقمية */
+.student-id-card{
+ position:relative;overflow:hidden;border-radius:20px;padding:22px;
+ color:#fff;background:linear-gradient(125deg,#0b3b83 0%,#1769d2 55%,#55a5f7 100%);
+ box-shadow:0 12px 28px #1769d233;margin-bottom:20px;min-height:190px;
+}
+.student-id-card:before,.student-id-card:after{
+ content:"";position:absolute;border:1px solid #ffffff24;border-radius:50%;pointer-events:none;
+}
+.student-id-card:before{width:210px;height:210px;left:-65px;top:-105px}
+.student-id-card:after{width:150px;height:150px;left:-35px;top:-75px}
+.id-card-top,.id-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.id-card-brand{font-size:19px;font-weight:bold;letter-spacing:.4px}
+.id-card-label{font-size:11px;color:#d9eaff;margin-top:4px}
+.id-card-chip{font-size:27px;opacity:.95}
+.id-card-name{font-size:21px;font-weight:bold;margin:25px 0 18px;position:relative;z-index:1;overflow-wrap:anywhere}
+.id-card-bottom{justify-content:flex-start;gap:30px;flex-wrap:wrap}
+.id-card-data small{display:block;color:#d9eaff;font-size:11px;margin-bottom:6px}
+.id-card-data strong{font-size:14px;overflow-wrap:anywhere}
+.id-card-code{letter-spacing:1.2px;font-family:Arial,sans-serif;direction:ltr;display:inline-block}
+@media(max-width:390px){.student-id-card{padding:18px}.id-card-name{font-size:18px}.id-card-bottom{gap:18px}}
+
+
+.parent-report{border:1px solid #dce8f8;border-radius:16px;padding:18px;background:linear-gradient(135deg,#fff,#f1f7ff);margin-top:18px}
+.parent-report-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.parent-report-head .report-icon{width:42px;height:42px;border-radius:13px;background:#e5f0ff;display:grid;place-items:center;font-size:22px}
+.parent-report p{color:#64748b;font-size:13px;line-height:1.8;margin:6px 0 14px}
+.report-actions{display:flex;gap:8px;flex-wrap:wrap}
+.report-actions button{padding:10px 14px;border-radius:10px;font-weight:bold}
+.report-primary{background:#1769d2;color:#fff}.report-secondary{background:#eaf2fc;color:#1769d2}
+@media print{body *{visibility:hidden!important}#parentReportPrint,#parentReportPrint *{visibility:visible!important}#parentReportPrint{position:absolute;inset:0;width:100%;background:#fff;padding:24px;color:#17243b}}
+
+
+</style>
+</head>
+
+<body>
+
+<header class="app-header">
+ <div class="brand">Baseeta</div>
+ <div class="header-actions">
+  <span class="user-name" id="headerUser">مرحباً بك</span>
+  <button class="notify-btn" id="notificationBell" onclick="openNotifications()" aria-label="الإشعارات" title="الإشعارات">🔔<span class="notify-count" id="notificationCount">0</span></button>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="القائمة">☰</button>
+ </div>
+</header>
+
+<div class="mobile-overlay" id="overlay" onclick="closeMenu()"></div>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+ <div class="side-title">القائمة الرئيسية</div>
+
+ <button class="side-link active" id="navHome" onclick="showPage('home')">
+  <span class="side-icon">⌂</span> الرئيسية
+ </button>
+
+ <button class="side-link" id="navCourses" onclick="showPage('courses')">
+  <span class="side-icon">▣</span> الكورسات
+ </button>
+
+ <button class="side-link" id="navAccount" onclick="showPage('account')">
+  <span class="side-icon">♙</span> حسابي
+ </button>
+
+ <div class="side-title" style="margin-top:25px">الحساب</div>
+ <button class="side-link" id="loginSide" onclick="openAuth()">
+  <span class="side-icon">⇥</span> تسجيل الدخول
+ </button>
+ <button class="side-link hidden" id="logoutSide" onclick="logout()">
+  <span class="side-icon">↪</span> تسجيل الخروج
+ </button>
+</aside>
+
+<main class="main">
+
+<section id="pageHome">
+ <div class="welcome">
+  <div class="welcome-mark">✦</div>
+  <h1 id="welcomeTitle">أهلاً بك في Baseeta</h1>
+  <p>تابع رحلتك التعليمية، وتعرّف على تقدمك في الكورسات والاختبارات.</p>
+ </div>
+
+ <div class="section">
+  <div class="section-head">
+   <h2>كورساتك الحالية</h2>
+   <button class="text-btn" onclick="showPage('courses')">عرض الكل ←</button>
+  </div>
+  <div class="grid" id="currentCourses">
+   <div class="empty" style="grid-column:1/-1">سجّل الدخول لعرض كورساتك الحالية.</div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="section-head"><h2>الكورسات المكتملة</h2></div>
+  <div class="grid" id="completedCourses">
+   <div class="empty" style="grid-column:1/-1">ستظهر هنا الكورسات التي أكملت محتواها.</div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="section-head">
+   <h2>الكورسات المشترك فيها</h2>
+   <button class="text-btn" onclick="showPage('courses')">اكتشف المزيد ←</button>
+  </div>
+  <div class="grid" id="enrolledCourses">
+   <div class="empty" style="grid-column:1/-1">لا توجد كورسات حتى الآن.</div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="section-head"><h2>إحصائيات كورساتك</h2></div>
+  <div class="stats-grid">
+   <div class="stat-card">
+    <div class="stat-icon">▶️</div>
+    <div class="stat-label">الفيديوهات التي شاهدتها</div>
+    <div class="stat-number" id="videoStats">0 <small>/ 0</small></div>
+   </div>
+   <div class="stat-card">
+    <div class="stat-icon">📝</div>
+    <div class="stat-label">الاختبارات التي أكملتها</div>
+    <div class="stat-number" id="testStats">0 <small>/ 0</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="pageCourses" class="hidden">
+ <h1 class="page-title">جميع الكورسات</h1>
+ <p class="page-subtitle">اكتشف الكورسات المتاحة على منصة Baseeta واشترك في الكورس المناسب لك.</p>
+
+ <div class="section">
+  <div class="form-group">
+   <input id="courseSearch" placeholder="ابحث عن كورس..." oninput="renderAllCourses()">
+  </div>
+  <div class="grid" id="allCourses">
+   <div class="empty" style="grid-column:1/-1">سجّل الدخول لعرض الكورسات المتاحة.</div>
+  </div>
+ </div>
+</section>
+
+<section id="pageAccount" class="hidden">
+ <h1 class="page-title">حسابي</h1>
+ <p class="page-subtitle">بياناتك الشخصية والتعليمية وإحصائيات تقدمك.</p>
+
+ <div class="student-id-card" aria-label="بطاقة الطالب الرقمية">
+  <div class="id-card-top">
+   <div><div class="id-card-brand">Baseeta</div><div class="id-card-label">بطاقة الطالب الرقمية</div></div>
+   <div class="id-card-chip">🎓</div>
+  </div>
+  <div class="id-card-name" id="idCardName">اسم الطالب</div>
+  <div class="id-card-bottom">
+   <div class="id-card-data"><small>كود الطالب</small><strong class="id-card-code" id="idCardCode">BASE-00000000</strong></div>
+   <div class="id-card-data"><small>المستوى الدراسي</small><strong id="idCardLevel">غير محدد</strong></div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="section-head">
+   <h2>البيانات الشخصية</h2>
+   <button class="secondary" onclick="openProfileEdit()">تعديل البيانات</button>
+  </div>
+  <div class="profile-grid">
+   <div class="field-box"><small>اسم الطالب</small><strong id="pName">-</strong></div>
+   <div class="field-box"><small>رقم الهاتف</small><strong id="pPhone">-</strong></div>
+   <div class="field-box"><small>Gmail</small><strong id="pEmail">-</strong></div>
+   <div class="field-box"><small>السنة الدراسية</small><strong id="pYear">-</strong></div>
+   <div class="field-box"><small>المسار</small><strong id="pTrack">-</strong></div>
+   <div class="field-box"><small>مادة التخصص</small><strong id="pSubject">-</strong></div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="section-head"><h2>إحصائيات كورساتك</h2></div>
+  <div class="stats-grid">
+   <div class="stat-card">
+    <div class="stat-icon">🎬</div>
+    <div class="stat-label">الفيديوهات التي شاهدتها</div>
+    <div class="stat-number" id="accountVideoStats">0 <small>/ 0</small></div>
+   </div>
+   <div class="stat-card">
+    <div class="stat-icon">📋</div>
+    <div class="stat-label">الاختبارات التي أكملتها</div>
+    <div class="stat-number" id="accountTestStats">0 <small>/ 0</small></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="parent-report" id="parentReportCard">
+  <div class="parent-report-head"><div class="report-icon">👨‍👩‍👦</div><div><h2>تقرير ولي الأمر</h2><small style="color:#718096">ملخص إنجازاتك التعليمية لمشاركته مع ولي أمرك</small></div></div>
+  <p>أنشئ تقريرًا يتضمن بياناتك الدراسية والكورسات المسجل بها وتقدمك في مشاهدة الفيديوهات والاختبارات.</p>
+  <div class="report-actions">
+   <button class="report-primary" onclick="shareParentReport()">مشاركة التقرير</button>
+   <button class="report-secondary" onclick="copyParentReport()">نسخ التقرير</button>
+   <button class="report-secondary" onclick="printParentReport()">طباعة التقرير</button>
+  </div>
+  <div id="parentReportStatus" role="status" style="font-size:12px;color:#1769d2;margin-top:10px"></div>
+ </div>
+</section>
+
+
+
+
+
+
+<footer>Baseeta © 2026 - جميع الحقوق محفوظة</footer>
+</main>
+</div>
+
+<!-- أيقونة الدعم الفني الثابتة -->
+<button class="support-float" onclick="openSupport()" title="الدعم الفني" aria-label="الدعم الفني">
+ 🎧
+</button>
+
+<!-- مركز الإشعارات -->
+<div class="modal" id="notificationsModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2>🔔 الإشعارات</h2>
+   <button class="close-btn" onclick="closeNotifications()">إغلاق</button>
+  </div>
+  <div style="display:flex;justify-content:flex-start;margin-bottom:12px">
+   <button class="secondary" id="markAllNotificationsBtn" onclick="markAllNotificationsRead()" style="padding:9px 12px;border-radius:9px;background:#eaf3ff;color:#1769d2">تحديد الكل كمقروء</button>
+  </div>
+  <div id="notificationsList"><div class="notify-empty">سجّل الدخول لعرض الإشعارات.</div></div>
+ </div>
+</div>
+
+<!-- نافذة تسجيل الدخول -->
+<div class="modal" id="authModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2 id="authTitle">تسجيل الدخول</h2>
+   <button class="close-btn" onclick="closeAuth()">إغلاق</button>
+  </div>
+
+  <div id="registerFields" class="hidden">
+   <div class="form-group"><label>اسم الطالب</label><input id="regName" maxlength="40" placeholder="اكتب اسمك"></div>
+   <div class="form-group"><label>رقم الهاتف</label><input id="regPhone" type="tel" placeholder="رقم الهاتف"></div>
+   <div class="form-group">
+    <label>السنة الدراسية</label>
+    <select id="regYear">
+     <option value="">اختر السنة الدراسية</option>
+     <option value="الصف الثاني بالبكالوريا المصرية">الصف الثاني بالبكالوريا المصرية</option>
+    </select>
+   </div>
+   <div class="form-group">
+    <label>المسار</label>
+    <select id="regTrack" onchange="updateSubjectOptions('regTrack','regSubject')">
+     <option value="">اختر المسار</option>
+     <option value="هندسة وعلوم الحاسب">هندسة وعلوم الحاسب</option>
+     <option value="الطب وعلوم الحياة">الطب وعلوم الحياة</option>
+     <option value="إدارة الأعمال">إدارة الأعمال</option>
+     <option value="الآداب والفنون">الآداب والفنون</option>
+    </select>
+   </div>
+   <div class="form-group">
+    <label>مادة التخصص</label>
+    <select id="regSubject">
+     <option value="">اختر مادة التخصص</option>
+     <option>برمجة</option><option>فيزياء</option><option>كيمياء</option>
+     <option>رياضة</option><option>فرنساوي</option><option>إيطالي</option><option>علم نفس</option>
+    </select>
+   </div>
+   <div class="form-group">
+    <label>نوع الحساب</label>
+    <select id="regRole">
+     <option value="student">طالب</option>
+     <option value="teacher">مدرس</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="form-group"><label>البريد الإلكتروني</label><input id="authEmail" type="email" placeholder="example@gmail.com"></div>
+  <div class="form-group"><label>كلمة المرور</label><input id="authPassword" type="password" placeholder="كلمة المرور"></div>
+
+  <button class="primary full" id="authSubmit" onclick="submitAuth()">دخول</button>
+  <p style="text-align:center;margin-top:15px;font-size:13px" id="authSwitch">
+   ليس لديك حساب؟
+   <a href="#" onclick="switchAuthMode();return false">إنشاء حساب</a>
+  </p>
+  <div id="authMessage" class="message"></div>
+ </div>
+</div>
+
+<!-- تعديل البيانات -->
+<div class="modal" id="profileModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2>تعديل بيانات حسابي</h2>
+   <button class="close-btn" onclick="closeProfileEdit()">إغلاق</button>
+  </div>
+  <div class="form-group"><label>اسم الطالب</label><input id="editName" maxlength="40"></div>
+  <div class="form-group"><label>رقم الهاتف</label><input id="editPhone" type="tel"></div>
+  <div class="form-group">
+   <label>السنة الدراسية</label>
+   <select id="editYear"><option value="الصف الثاني بالبكالوريا المصرية">الصف الثاني بالبكالوريا المصرية</option></select>
+  </div>
+  <div class="form-group">
+   <label>المسار</label>
+   <select id="editTrack" onchange="updateSubjectOptions('editTrack','editSubject')">
+    <option value="">اختر المسار</option>
+    <option value="هندسة وعلوم الحاسب">هندسة وعلوم الحاسب</option>
+    <option value="الطب وعلوم الحياة">الطب وعلوم الحياة</option>
+    <option value="إدارة الأعمال">إدارة الأعمال</option>
+    <option value="الآداب والفنون">الآداب والفنون</option>
+   </select>
+  </div>
+  <div class="form-group">
+   <label>مادة التخصص</label>
+   <select id="editSubject">
+    <option value="">اختر مادة التخصص</option>
+    <option>برمجة</option><option>فيزياء</option><option>كيمياء</option>
+    <option>رياضة</option><option>فرنساوي</option><option>إيطالي</option><option>علم نفس</option>
+   </select>
+  </div>
+  <button class="primary full" onclick="saveProfile()">حفظ التعديلات</button>
+  <div id="profileMessage" class="message"></div>
+ </div>
+</div>
+
+<!-- تفاصيل الكورس -->
+<div class="modal" id="courseModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2 id="detailTitle">تفاصيل الكورس</h2>
+   <button class="close-btn" onclick="closeCourse()">إغلاق</button>
+  </div>
+  <div id="courseDetails"></div>
+ </div>
+</div>
+
+<!-- مركز الدعم الفني -->
+<div class="modal" id="supportModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2>🎧 مركز الدعم الفني</h2>
+   <button class="close-btn" onclick="closeSupport()">إغلاق</button>
+  </div>
+
+  <div id="supportHome">
+   <p class="support-note">
+    هل تواجه مشكلة؟ أرسل طلباً لفريق الدعم وتابع الرد من هنا.
+   </p>
+
+   <button class="primary full" onclick="showNewTicket()">
+    ＋ إرسال طلب دعم جديد
+   </button>
+
+   <div style="margin-top:20px">
+    <div class="section-head"><h2>طلباتي السابقة</h2></div>
+    <div id="supportTicketsList">
+     <div class="empty">سجّل الدخول لعرض طلبات الدعم.</div>
+    </div>
+   </div>
+  </div>
+
+  <div id="supportNew" class="hidden">
+   <div class="form-group">
+    <label>نوع المشكلة</label>
+    <select id="ticketCategory">
+     <option value="">اختر نوع المشكلة</option>
+     <option value="مشكلة في تسجيل الدخول">مشكلة في تسجيل الدخول</option>
+     <option value="مشكلة في الكورسات">مشكلة في الكورسات</option>
+     <option value="مشكلة في الفيديوهات">مشكلة في الفيديوهات</option>
+     <option value="مشكلة في الاختبارات">مشكلة في الاختبارات</option>
+     <option value="مشكلة في الحساب">مشكلة في الحساب</option>
+     <option value="مشكلة أخرى">مشكلة أخرى</option>
+    </select>
+   </div>
+
+   <div class="form-group">
+    <label>عنوان المشكلة</label>
+    <input id="ticketTitle" maxlength="150" placeholder="اكتب عنواناً مختصراً للمشكلة">
+   </div>
+
+   <div class="form-group">
+    <label>تفاصيل المشكلة</label>
+    <textarea id="ticketDetails" maxlength="3000" placeholder="اشرح المشكلة بالتفصيل..."></textarea>
+   </div>
+
+   <button class="primary full" id="sendTicketBtn" onclick="createSupportTicket()">إرسال الطلب</button>
+   <button class="secondary full" style="margin-top:9px" onclick="backToSupport()">رجوع</button>
+   <div id="ticketCreateMessage" class="message"></div>
+  </div>
+
+  <div id="supportChatView" class="hidden">
+   <div class="section-head">
+    <div>
+     <h2 id="chatTicketTitle">محادثة الدعم</h2>
+     <span id="chatTicketStatus" class="ticket-status">جديد</span>
+    </div>
+    <button class="secondary" onclick="backToSupport()">رجوع</button>
+   </div>
+
+   <div id="supportChatMessages" class="support-chat">
+    <div class="support-chat-empty">جاري تحميل المحادثة...</div>
+   </div>
+
+   <div id="supportReplyArea">
+    <div class="form-group">
+     <textarea id="supportReplyText" maxlength="3000" placeholder="اكتب رسالتك لفريق الدعم..."></textarea>
+    </div>
+    <button class="primary full" id="sendSupportReplyBtn" onclick="sendSupportReply()">إرسال الرسالة</button>
+   </div>
+   <div id="supportReplyMessage" class="message"></div>
+  </div>
+ </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig={
+ apiKey:"AIzaSyA-54rAKmCq4iBa5HWPIpXguBn-Nra03BU",
+ authDomain:"baseeta-38692.firebaseapp.com",
+ projectId:"baseeta-38692",
+ storageBucket:"baseeta-38692.firebasestorage.app",
+ messagingSenderId:"303365552606",
+ appId:"1:303365552606:web:2340732f1b7b071ecf854f"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
+
+let currentUser=null;
+let userData={};
+let registerMode=false;
+let busy=false;
+let allCoursesData=[];
+let enrolledData=[];
+let progressData={};
+
+let currentTicketId=null;
+let supportTicketsData=[];
+let supportMessagesListener=null;
+let notificationsListener=null;
+let notificationsData=[];
+
+function el(id){return document.getElementById(id)}
+function safeText(value){return String(value||"")}
+function escapeHTML(value){
+ return safeText(value).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c];
+ });
+}
+function money(value){
+ if(!value || Number(value)===0)return "مجاني";
+ return Number(value)+" جنيه";
+}
+
+/* التنقل */
+function toggleMenu(){
+ const sidebar=el("sidebar"), overlay=el("overlay");
+ if(!sidebar||!overlay)return;
+ const isOpen=sidebar.classList.toggle("open");
+ overlay.classList.toggle("show",isOpen);
+}
+function closeMenu(){
+ const sidebar=el("sidebar"), overlay=el("overlay");
+ if(sidebar)sidebar.classList.remove("open");
+ if(overlay)overlay.classList.remove("show");
+}
+
+function showPage(page){
+ const pages=["home","courses","account"];
+ if(page!=="admin"&&!pages.includes(page))page="home";
+ pages.forEach(p=>{
+  const section=el("page"+p.charAt(0).toUpperCase()+p.slice(1));
+  if(section)section.classList.toggle("hidden",p!==page);
+  const nav=el("nav"+p.charAt(0).toUpperCase()+p.slice(1));
+  if(nav)nav.classList.toggle("active",p===page);
+ });
+ closeMenu();
+ if(page==="courses")loadCourses();
+ if(page==="home")loadStudentData();
+ if(page==="account")renderProfile();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* تسجيل الدخول */
+function openAuth(){
+ el("authModal").style.display="flex";
+ showAuthMessage("");
+}
+function closeAuth(){el("authModal").style.display="none"}
+
+function switchAuthMode(){
+ registerMode=!registerMode;
+ el("authTitle").textContent=registerMode?"إنشاء حساب جديد":"تسجيل الدخول";
+ el("registerFields").classList.toggle("hidden",!registerMode);
+ el("authSubmit").textContent=registerMode?"إنشاء الحساب":"دخول";
+ el("authSwitch").innerHTML=registerMode?
+ 'لديك حساب بالفعل؟ <a href="#" onclick="switchAuthMode();return false">تسجيل الدخول</a>':
+ 'ليس لديك حساب؟ <a href="#" onclick="switchAuthMode();return false">إنشاء حساب</a>';
+ showAuthMessage("");
+}
+
+function showAuthMessage(msg,error=true){
+ const box=el("authMessage");
+ box.textContent=msg;
+ box.style.display=msg?"block":"none";
+ box.className="message "+(error?"error":"success");
+}
+function showProfileMessage(msg,error=true){
+ const box=el("profileMessage");
+ box.textContent=msg;
+ box.style.display=msg?"block":"none";
+ box.className="message "+(error?"error":"success");
+}
+
+function updateSubjectOptions(trackId,subjectId){
+ const subject=el(subjectId);
+ const old=subject.value;
+ const subjects=["برمجة","فيزياء","كيمياء","رياضة","فرنساوي","إيطالي","علم نفس"];
+ subject.innerHTML='<option value="">اختر مادة التخصص</option>';
+ subjects.forEach(s=>{
+  const op=document.createElement("option");
+  op.value=s;op.textContent=s;subject.appendChild(op);
+ });
+ if(subjects.includes(old))subject.value=old;
+}
+
+async function submitAuth(){
+ if(busy)return;
+ const email=el("authEmail").value.trim();
+ const password=el("authPassword").value;
+ if(!email||!password){showAuthMessage("اكتب البريد الإلكتروني وكلمة المرور.");return}
+ if(password.length<6){showAuthMessage("كلمة المرور يجب أن تكون 6 أحرف على الأقل.");return}
+
+ let registration={};
+ if(registerMode){
+  registration={
+   name:el("regName").value.trim(),
+   phone:el("regPhone").value.trim(),
+   year:el("regYear").value,
+   track:el("regTrack").value,
+   subject:el("regSubject").value,
+   role:el("regRole").value
+  };
+  if(!registration.name||!registration.phone||!registration.year||
+     !registration.track||!registration.subject){
+   showAuthMessage("أكمل جميع بيانات التسجيل أولاً.");return;
+  }
+ }
+
+ busy=true;el("authSubmit").disabled=true;
+ try{
+  if(registerMode){
+   const result=await auth.createUserWithEmailAndPassword(email,password);
+   const data={
+    ...registration,
+    email:result.user.email,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   };
+   await db.collection("users").doc(result.user.uid).set(data);
+   userData=data;
+   showAuthMessage("تم إنشاء الحساب بنجاح.",false);
+   setTimeout(closeAuth,900);
+  }else{
+   await auth.signInWithEmailAndPassword(email,password);
+   closeAuth();
+  }
+ }catch(error){
+  let msg="حدث خطأ، حاول مرة أخرى.";
+  if(error.code==="auth/email-already-in-use")msg="هذا البريد مسجل بالفعل.";
+  else if(error.code==="auth/invalid-email")msg="البريد الإلكتروني غير صحيح.";
+  else if(error.code==="auth/weak-password")msg="كلمة المرور ضعيفة.";
+  else if(error.code==="auth/invalid-credential"||error.code==="auth/user-not-found"||error.code==="auth/wrong-password")msg="البريد أو كلمة المرور غير صحيحة.";
+  else if(error.code==="permission-denied")msg="قواعد Firebase لا تسمح بحفظ البيانات.";
+  else msg=error.message;
+  showAuthMessage(msg);
+ }finally{
+  busy=false;el("authSubmit").disabled=false;
+ }
+}
+
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ if(user){
+  el("headerUser").textContent="حسابي";
+  el("loginSide").classList.add("hidden");
+  el("logoutSide").classList.remove("hidden");
+  startNotificationsListener();
+  await loadUserProfile();
+  await loadStudentData();
+ }else{
+  // تم حذف غرف الدراسة الجماعية؛ لا حاجة لاستدعاء وظائفها هنا.
+  userData={};
+  allCoursesData=[];enrolledData=[];progressData={};
+  el("headerUser").textContent="مرحباً بك";
+  el("loginSide").classList.remove("hidden");
+  el("logoutSide").classList.add("hidden");
+  el("welcomeTitle").textContent="أهلاً بك في Baseeta";
+  resetStudentView();
+  stopSupportMessagesListener();
+  stopNotificationsListener();
+  notificationsData=[];
+  updateNotificationCount();
+  el("notificationsList").innerHTML='<div class="notify-empty">سجّل الدخول لعرض الإشعارات.</div>';
+ }
+});
+
+/* =========================
+   مركز إشعارات الطالب
+========================= */
+function startNotificationsListener(){
+ if(!currentUser)return;
+ stopNotificationsListener();
+ notificationsListener=db.collection("users").doc(currentUser.uid)
+  .collection("notifications").orderBy("createdAt","desc")
+  .onSnapshot(snapshot=>{
+   notificationsData=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+   updateNotificationCount();
+   renderNotifications();
+  },error=>{
+   console.error("notifications listener",error);
+   el("notificationsList").innerHTML='<div class="notify-empty">تعذر تحميل الإشعارات. راجع قواعد Firestore.</div>';
+  });
+}
+function stopNotificationsListener(){
+ if(notificationsListener){notificationsListener();notificationsListener=null;}
+}
+function updateNotificationCount(){
+ const count=notificationsData.filter(n=>!n.read).length;
+ const badge=el("notificationCount");
+ if(!badge)return;
+ badge.textContent=count>99?"99+":String(count);
+ badge.style.display=count?"flex":"none";
+}
+function notificationDate(value){
+ if(!value)return "حديثاً";
+ try{
+  const d=value.toDate?value.toDate():new Date(value);
+  return d.toLocaleString("ar-EG",{dateStyle:"short",timeStyle:"short"});
+ }catch(e){return "حديثاً"}
+}
+function renderNotifications(){
+ const box=el("notificationsList");
+ if(!currentUser){box.innerHTML='<div class="notify-empty">سجّل الدخول لعرض الإشعارات.</div>';return;}
+ if(!notificationsData.length){box.innerHTML='<div class="notify-empty">لا توجد إشعارات حتى الآن.</div>';return;}
+ box.innerHTML=notificationsData.map(n=>{
+  const type=n.type==="exam"?"امتحان جديد":"درس جديد";
+  return `<div class="notification-item ${n.read?"":"unread"}" onclick="openNotification('${escapeHTML(n.id)}')">
+   <h3>${n.type==="exam"?"📝":"🎬"} ${escapeHTML(n.title||type)}</h3>
+   <p>${escapeHTML(n.message||"تمت إضافة محتوى جديد إلى أحد كورساتك.")}</p>
+   <div class="notification-meta"><span>${type}${n.read?" · مقروء":" · جديد"}</span><span>${escapeHTML(notificationDate(n.createdAt))}</span></div>
+  </div>`;
+ }).join("");
+}
+function openNotifications(){
+ const modal=el("notificationsModal");
+ if(!modal)return;
+ modal.style.display="flex";
+ renderNotifications();
+}
+function closeNotifications(){
+ const modal=el("notificationsModal");
+ if(modal)modal.style.display="none";
+}
+async function markNotificationRead(notificationId){
+ if(!currentUser)return;
+ const item=notificationsData.find(n=>n.id===notificationId);
+ if(!item||item.read)return;
+ await db.collection("users").doc(currentUser.uid).collection("notifications")
+  .doc(notificationId).update({read:true,readAt:firebase.firestore.FieldValue.serverTimestamp()});
+}
+async function markAllNotificationsRead(){
+ if(!currentUser)return;
+ const unread=notificationsData.filter(n=>!n.read);
+ if(!unread.length)return;
+ const chunks=[];
+ for(let i=0;i<unread.length;i+=400)chunks.push(unread.slice(i,i+400));
+ try{
+  for(const group of chunks){
+   const batch=db.batch();
+   group.forEach(n=>batch.update(db.collection("users").doc(currentUser.uid).collection("notifications").doc(n.id),{
+    read:true,readAt:firebase.firestore.FieldValue.serverTimestamp()
+   }));
+   await batch.commit();
+  }
+ }catch(error){console.error(error);alert("تعذر تحديث الإشعارات. راجع قواعد Firestore.");}
+}
+async function openNotification(notificationId){
+ const n=notificationsData.find(x=>x.id===notificationId);
+ if(!n)return;
+ try{await markNotificationRead(notificationId);}catch(error){console.warn("mark read",error);}
+ closeNotifications();
+ if(n.courseId){
+  await openCourse(n.courseId);
+ }
+ if(n.type==="lesson"&&n.targetId){
+  try{
+   const snap=await db.collection("videos").doc(n.targetId).get();
+   if(snap.exists){
+    const video=snap.data();
+    el("detailTitle").textContent=video.title||n.title||"الدرس";
+    const url=video.url||"";
+    el("courseDetails").innerHTML=
+     `<div class="field-box" style="margin:12px 0"><small>الدرس الجديد</small><strong>${escapeHTML(video.title||n.title||"درس")}</strong></div>`+
+     (video.description?`<p style="line-height:2;margin:10px 0">${escapeHTML(video.description)}</p>`:"")+
+     (url?`<video controls playsinline style="width:100%;max-height:420px;border-radius:14px;background:#000" src="${escapeHTML(url)}"></video>`:
+      '<p style="color:#b45309;line-height:1.8">تم فتح بيانات الدرس، لكن رابط الفيديو غير موجود.</p>');
+    el("courseModal").style.display="flex";
+   }
+  }catch(error){console.error("open lesson",error);alert("تعذر فتح الدرس. تأكد من صلاحيات قراءة الفيديو.");}
+ }else if(n.type==="exam"&&n.targetId){
+  try{
+   const snap=await db.collection("exams").doc(n.targetId).get();
+   if(snap.exists){
+    const exam=snap.data();
+    el("detailTitle").textContent=exam.title||n.title||"الامتحان";
+    el("courseDetails").innerHTML=
+     `<div class="field-box" style="margin:12px 0"><small>امتحان جديد</small><strong>${escapeHTML(exam.title||n.title||"امتحان")}</strong></div>`+
+     `<p style="line-height:2;color:#526078">مدة الامتحان: ${Number(exam.duration||0)} دقيقة<br>عدد الأسئلة: ${Array.isArray(exam.questions)?exam.questions.length:0}<br>عدد المحاولات: ${Number(exam.attempts||1)}</p>`+
+     '<p style="margin-top:12px;color:#b45309;line-height:1.8">تم فتح بيانات الامتحان. واجهة أداء الامتحانات غير موجودة في نسخة صفحة الطالب الحالية.</p>';
+    el("courseModal").style.display="flex";
+   }
+  }catch(error){console.error("open exam",error);alert("تعذر فتح بيانات الامتحان. تأكد من صلاحيات قراءة الامتحانات.");}
+ }
+}
+
+async function loadUserProfile(){
+ if(!currentUser)return;
+ try{
+  const snap=await db.collection("users").doc(currentUser.uid).get();
+  if(snap.exists){
+   userData=snap.data();
+   el("welcomeTitle").textContent="أهلاً بك "+(userData.name||"في Baseeta");
+   renderProfile();
+  }else{
+   userData={name:"",email:currentUser.email};
+   el("welcomeTitle").textContent="أهلاً بك في Baseeta";
+  }
+ }catch(error){
+  console.error("profile",error);
+  userData={email:currentUser.email};
+ }
+}
+
+function renderProfile(){
+ if(!currentUser)return;
+ el("pName").textContent=userData.name||"-";
+ el("pPhone").textContent=userData.phone||"-";
+ el("pEmail").textContent=currentUser.email||userData.email||"-";
+ el("pYear").textContent=userData.year||"-";
+ el("pTrack").textContent=userData.track||"-";
+ el("pSubject").textContent=userData.subject||"-";
+ // كود ثابت مشتق من معرّف حساب Firebase ولا يحتاج صلاحية كتابة إضافية في Firestore
+ const studentCode="BASE-"+String(currentUser.uid||"").slice(-8).toUpperCase();
+ el("idCardName").textContent=userData.name||"طالب Baseeta";
+ el("idCardCode").textContent=studentCode;
+ el("idCardLevel").textContent=userData.year||"غير محدد";
+}
+
+function openProfileEdit(){
+ if(!currentUser){openAuth();return}
+ el("editName").value=userData.name||"";
+ el("editPhone").value=userData.phone||"";
+ el("editYear").value=userData.year||"الصف الثاني بالبكالوريا المصرية";
+ el("editTrack").value=userData.track||"";
+ el("editSubject").value=userData.subject||"";
+ el("profileModal").style.display="flex";
+ showProfileMessage("");
+}
+function closeProfileEdit(){el("profileModal").style.display="none"}
+
+async function saveProfile(){
+ if(!currentUser)return;
+ const data={
+  name:el("editName").value.trim(),
+  phone:el("editPhone").value.trim(),
+  year:el("editYear").value,
+  track:el("editTrack").value,
+  subject:el("editSubject").value
+ };
+ if(!data.name||!data.phone||!data.year||!data.track||!data.subject){
+  showProfileMessage("أكمل جميع البيانات.");return;
+ }
+ try{
+  await db.collection("users").doc(currentUser.uid).update(data);
+  userData={...userData,...data};
+  renderProfile();
+  el("welcomeTitle").textContent="أهلاً بك "+data.name;
+  showProfileMessage("تم حفظ بياناتك بنجاح.",false);
+  setTimeout(closeProfileEdit,800);
+ }catch(error){
+  console.error(error);
+  showProfileMessage("تعذر حفظ البيانات. قد تحتاج قواعد Firestore إلى تحديث.");
+ }
+}
+
+
+function buildParentReport(){
+ if(!currentUser) return "يرجى تسجيل الدخول إلى منصة Baseeta لإنشاء تقرير ولي الأمر.";
+ const studentCode="BASE-"+String(currentUser.uid||"").slice(-8).toUpperCase();
+ let watched=0,totalVideos=0,doneTests=0,totalTests=0;
+ enrolledData.forEach(e=>{
+  const p=progressData[e.courseId]||{};
+  const c=allCoursesData.find(x=>x.id===e.courseId)||{};
+  watched+=Number(p.watchedVideos||0);
+  totalVideos+=Number(p.totalVideos||c.totalVideos||0);
+  doneTests+=Number(p.completedTests||0);
+  totalTests+=Number(p.totalTests||c.totalTests||0);
+ });
+ const lines=[
+  "تقرير ولي الأمر - منصة Baseeta",
+  "تاريخ التقرير: "+new Date().toLocaleDateString('ar-EG'),
+  "اسم الطالب: "+(userData.name||"غير مسجل"),
+  "كود الطالب: "+studentCode,
+  "السنة الدراسية: "+(userData.year||"غير محددة"),
+  "المسار: "+(userData.track||"غير محدد"),
+  "مادة التخصص: "+(userData.subject||"غير محددة"),
+  "",
+  "الكورسات المسجل بها: "+enrolledData.length,
+  ...enrolledData.map((e,i)=>{
+   const c=allCoursesData.find(x=>x.id===e.courseId)||{};
+   const p=progressData[e.courseId]||{};
+   return (i+1)+". "+(c.title||c.name||"كورس")+" - فيديوهات: "+Number(p.watchedVideos||0)+" / "+Number(p.totalVideos||c.totalVideos||0)+" - اختبارات مكتملة: "+Number(p.completedTests||0)+" / "+Number(p.totalTests||c.totalTests||0);
+  }),
+  "",
+  "إجمالي الفيديوهات المشاهدة: "+watched+" / "+totalVideos,
+  "إجمالي الاختبارات المكتملة: "+doneTests+" / "+totalTests,
+  "",
+  "هذا التقرير ملخص للبيانات المسجلة في منصة Baseeta وقت إنشائه."
+ ];
+ return lines.join("\n");
+}
+async function shareParentReport(){
+ if(!currentUser){openAuth();return;}
+ const text=buildParentReport();
+ try{
+  if(navigator.share){await navigator.share({title:"تقرير ولي الأمر - Baseeta",text});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);el("parentReportStatus").textContent="تم نسخ التقرير؛ يمكنك إرساله لولي أمرك.";}
+  else{window.prompt("انسخ التقرير وشاركه مع ولي أمرك:",text);}
+ }catch(error){if(error&&error.name!=="AbortError"){console.error(error);el("parentReportStatus").textContent="تعذرت المشاركة؛ جرّب زر نسخ التقرير.";}}
+}
+async function copyParentReport(){
+ if(!currentUser){openAuth();return;}
+ const text=buildParentReport();
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);el("parentReportStatus").textContent="تم نسخ التقرير بنجاح.";}
+  else{window.prompt("انسخ التقرير:",text);}
+ }catch(error){console.error(error);window.prompt("انسخ التقرير:",text);}
+}
+function printParentReport(){
+ if(!currentUser){openAuth();return;}
+ let old=el("parentReportPrint");if(old)old.remove();
+ const box=document.createElement("div");box.id="parentReportPrint";
+ const report=buildParentReport();
+ box.innerHTML="<h1 style='color:#1769d2;margin-bottom:18px'>Baseeta - تقرير ولي الأمر</h1><pre style='white-space:pre-wrap;font:16px/2 Tahoma,Arial,sans-serif'></pre>";
+ box.querySelector("pre").textContent=report;
+ document.body.appendChild(box);window.print();setTimeout(()=>box.remove(),500);
+}
+
+/* الكورسات */
+async function loadCourses(){
+ if(!currentUser){
+  el("allCourses").innerHTML='<div class="empty" style="grid-column:1/-1">سجّل الدخول أولاً لعرض الكورسات.</div>';
+  return;
+ }
+ el("allCourses").innerHTML='<div class="empty" style="grid-column:1/-1">جاري تحميل الكورسات...</div>';
+ try{
+  const snap=await db.collection("courses").where("published","==",true).get();
+  allCoursesData=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderAllCourses();
+ }catch(error){
+  console.error("courses",error);
+  el("allCourses").innerHTML='<div class="empty" style="grid-column:1/-1">تعذر تحميل الكورسات. تأكد من قواعد Firestore.</div>';
+ }
+}
+
+function renderAllCourses(){
+ const box=el("allCourses");
+ const q=(el("courseSearch").value||"").trim().toLowerCase();
+ const list=allCoursesData.filter(c=>
+  (safeText(c.title||c.name)+" "+safeText(c.teacherName)+" "+safeText(c.description)).toLowerCase().includes(q)
+ );
+ if(!list.length){
+  box.innerHTML='<div class="empty" style="grid-column:1/-1">لا توجد كورسات منشورة تطابق بحثك حالياً.</div>';
+  return;
+ }
+ box.innerHTML=list.map(c=>courseCard(c,"all")).join("");
+}
+
+function courseCard(c,mode){
+ const title=escapeHTML(c.title||c.name||"كورس جديد");
+ const desc=escapeHTML(c.description||"تفاصيل الكورس ستظهر هنا.");
+ const teacher=escapeHTML(c.teacherName||"مدرس Baseeta");
+ const cover=safeText(c.coverUrl||c.imageUrl);
+ const image=cover?
+  '<img src="'+escapeHTML(cover)+'" alt="غلاف الكورس" onerror="this.style.display=\'none\'">':
+  "📘";
+ const enrolled=enrolledData.some(e=>e.courseId===c.id);
+ const p=progressData[c.id]||{};
+ const watched=Number(p.watchedVideos||0);
+ const total=Number(p.totalVideos||c.totalVideos||0);
+ let action="";
+ if(mode==="all"){
+  action=enrolled?
+   '<button class="secondary full" onclick="openCourse(\''+c.id+'\')">الدخول للكورس</button>':
+   '<button class="primary full" onclick="enrollCourse(\''+c.id+'\')">اشترك في الكورس</button>';
+ }else{
+  action='<button class="secondary full" onclick="openCourse(\''+c.id+'\')">الدخول للكورس</button>';
+ }
+ return '<article class="course-card">'+
+  '<div class="course-cover">'+image+'</div>'+
+  '<div class="course-content">'+
+   '<h3>'+title+'</h3><p>'+desc+'</p>'+
+   '<div class="course-meta"><span>'+teacher+'</span><span>'+money(c.price)+'</span></div>'+
+   (mode!=="all"?'<div class="progress"><span style="width:'+Math.min(100,total?watched/total*100:0)+'%"></span></div>':'')+
+   action+
+  '</div></article>';
+}
+
+async function enrollCourse(courseId){
+ if(!currentUser){openAuth();return}
+ const course=allCoursesData.find(c=>c.id===courseId);
+ if(!course)return;
+ if(Number(course.price||0)>0){
+  alert("هذا الكورس مدفوع. نظام الدفع سيتم إضافته لاحقاً.");
+  return;
+ }
+ if(enrolledData.some(e=>e.courseId===courseId)){
+  openCourse(courseId);return;
+ }
+ try{
+  await db.collection("users").doc(currentUser.uid)
+   .collection("enrollments").doc(courseId).set({
+    courseId:courseId,
+    title:course.title||course.name||"",
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+  alert("تم الاشتراك في الكورس بنجاح.");
+  await loadStudentData();
+  showPage("home");
+ }catch(error){
+  console.error(error);
+  alert("تعذر الاشتراك. سنحتاج تحديث قواعد Firestore.");
+ }
+}
+
+async function openCourse(courseId){
+ const course=allCoursesData.find(c=>c.id===courseId)||
+  enrolledData.find(c=>c.courseId===courseId);
+ if(!course){alert("لم يتم العثور على الكورس.");return}
+ el("detailTitle").textContent=course.title||course.name||"تفاصيل الكورس";
+ el("courseDetails").innerHTML=
+  '<p style="line-height:2;color:#526078">'+escapeHTML(course.description||"لا يوجد وصف لهذا الكورس حالياً.")+'</p>'+
+  '<div class="field-box" style="margin:12px 0"><small>المدرس</small><strong>'+escapeHTML(course.teacherName||"مدرس Baseeta")+'</strong></div>'+
+  '<div class="field-box" style="margin:12px 0"><small>المحتوى</small><strong>الفيديوهات والملفات والاختبارات ستظهر هنا بعد تجهيز نظام محتوى المدرسين.</strong></div>';
+ el("courseModal").style.display="flex";
+}
+function closeCourse(){el("courseModal").style.display="none"}
+
+/* بيانات الطالب والإحصائيات */
+async function loadStudentData(){
+ if(!currentUser){resetStudentView();return}
+ try{
+  const enrollSnap=await db.collection("users").doc(currentUser.uid)
+   .collection("enrollments").get();
+  enrolledData=enrollSnap.docs.map(d=>({courseId:d.id,...d.data()}));
+
+  const progressSnap=await db.collection("users").doc(currentUser.uid)
+   .collection("progress").get();
+  progressData={};
+  progressSnap.docs.forEach(d=>progressData[d.id]=d.data());
+
+  await loadCoursesForHome();
+  renderStudentCourses();
+  renderStats();
+ }catch(error){
+  console.error("student data",error);
+  showEmptyStudent();
+ }
+}
+
+async function loadCoursesForHome(){
+ const missing=enrolledData.filter(e=>!allCoursesData.some(c=>c.id===e.courseId));
+ if(missing.length){
+  try{
+   const ids=missing.map(e=>e.courseId);
+   const results=await Promise.all(ids.map(id=>db.collection("courses").doc(id).get()));
+   results.forEach(doc=>{
+    if(doc.exists)allCoursesData.push({id:doc.id,...doc.data()});
+   });
+  }catch(e){console.warn(e)}
+ }
+}
+
+function renderStudentCourses(){
+ const enrolled=enrolledData.map(e=>{
+  const found=allCoursesData.find(c=>c.id===e.courseId);
+  return found?found:{...e,title:e.title||"كورس"};
+ });
+ const current=enrolled.filter(c=>!(progressData[c.id]||{}).completed);
+ const completed=enrolled.filter(c=>(progressData[c.id]||{}).completed);
+
+ el("currentCourses").innerHTML=current.length?
+  current.map(c=>courseCard(c,"enrolled")).join(""):
+  '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📚</div>لا توجد كورسات حالية. يمكنك اكتشاف الكورسات والاشتراك فيها.</div>';
+
+ el("completedCourses").innerHTML=completed.length?
+  completed.map(c=>courseCard(c,"enrolled")).join(""):
+  '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🎓</div>لم تكمل أي كورس حتى الآن.</div>';
+
+ el("enrolledCourses").innerHTML=enrolled.length?
+  enrolled.map(c=>courseCard(c,"enrolled")).join(""):
+  '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📖</div>لم تشترك في كورسات بعد.</div>';
+}
+
+function renderStats(){
+ let watched=0,totalVideos=0,doneTests=0,totalTests=0;
+ enrolledData.forEach(e=>{
+  const p=progressData[e.courseId]||{};
+  const c=allCoursesData.find(x=>x.id===e.courseId)||{};
+  watched+=Number(p.watchedVideos||0);
+  totalVideos+=Number(p.totalVideos||c.totalVideos||0);
+  doneTests+=Number(p.completedTests||0);
+  totalTests+=Number(p.totalTests||c.totalTests||0);
+ });
+ const v=watched+" <small>/ "+totalVideos+"</small>";
+ const t=doneTests+" <small>/ "+totalTests+"</small>";
+ el("videoStats").innerHTML=v;
+ el("testStats").innerHTML=t;
+ el("accountVideoStats").innerHTML=v;
+ el("accountTestStats").innerHTML=t;
+}
+
+function resetStudentView(){
+ ["currentCourses","completedCourses","enrolledCourses"].forEach(id=>{
+  el(id).innerHTML='<div class="empty" style="grid-column:1/-1">سجّل الدخول لعرض بياناتك.</div>';
+ });
+ el("allCourses").innerHTML='<div class="empty" style="grid-column:1/-1">سجّل الدخول لعرض الكورسات.</div>';
+ el("videoStats").innerHTML='0 <small>/ 0</small>';
+ el("testStats").innerHTML='0 <small>/ 0</small>';
+ el("accountVideoStats").innerHTML='0 <small>/ 0</small>';
+ el("accountTestStats").innerHTML='0 <small>/ 0</small>';
+}
+function showEmptyStudent(){resetStudentView()}
+
+async function logout(){
+ try{
+  await auth.signOut();
+  showPage("home");
+ }catch(error){alert("تعذر تسجيل الخروج.")}
+}
+
+/* =========================
+   مركز الدعم الفني
+========================= */
+
+function openSupport(){
+ const modal=el("supportModal");
+ if(!modal)return;
+ modal.style.display="flex";
+ el("supportHome").classList.remove("hidden");
+ el("supportNew").classList.add("hidden");
+ el("supportChatView").classList.add("hidden");
+
+ if(!currentUser){
+  el("supportTicketsList").innerHTML=
+   '<div class="empty">سجّل الدخول أولاً حتى تتمكن من إرسال طلب دعم ومتابعته.</div>';
+  return;
+ }
+ loadSupportTickets();
+}
+
+function closeSupport(){
+ el("supportModal").style.display="none";
+ stopSupportMessagesListener();
+ currentTicketId=null;
+}
+
+function showNewTicket(){
+ if(!currentUser){openAuth();return}
+ el("supportHome").classList.add("hidden");
+ el("supportNew").classList.remove("hidden");
+ el("supportChatView").classList.add("hidden");
+ el("ticketCategory").value="";
+ el("ticketTitle").value="";
+ el("ticketDetails").value="";
+ showTicketCreateMessage("");
+}
+
+function backToSupport(){
+ stopSupportMessagesListener();
+ currentTicketId=null;
+ el("supportHome").classList.remove("hidden");
+ el("supportNew").classList.add("hidden");
+ el("supportChatView").classList.add("hidden");
+ if(currentUser)loadSupportTickets();
+}
+
+function showTicketCreateMessage(msg,error=true){
+ const box=el("ticketCreateMessage");
+ box.textContent=msg;
+ box.style.display=msg?"block":"none";
+ box.className="message "+(error?"error":"success");
+}
+
+function showSupportReplyMessage(msg,error=true){
+ const box=el("supportReplyMessage");
+ box.textContent=msg;
+ box.style.display=msg?"block":"none";
+ box.className="message "+(error?"error":"success");
+}
+
+function ticketStatusText(status){
+ const values={
+  new:"جديد",
+  inprogress:"قيد المراجعة",
+  resolved:"تم الحل",
+  closed:"مغلق"
+ };
+ return values[status]||"جديد";
+}
+
+function ticketStatusClass(status){
+ if(status==="inprogress")return "inprogress";
+ if(status==="resolved")return "resolved";
+ if(status==="closed")return "closed";
+ return "";
+}
+
+async function loadSupportTickets(){
+ if(!currentUser)return;
+
+ el("supportTicketsList").innerHTML=
+  '<div class="empty">جاري تحميل طلباتك...</div>';
+
+ try{
+  const snap=await db.collection("supportTickets")
+   .where("studentId","==",currentUser.uid)
+   .get();
+
+  supportTicketsData=snap.docs.map(doc=>({
+   id:doc.id,...doc.data()
+  }));
+
+  supportTicketsData.sort((a,b)=>{
+   const at=a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0;
+   const bt=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;
+   return bt-at;
+  });
+
+  renderSupportTickets();
+
+ }catch(error){
+  console.error("support tickets",error);
+  el("supportTicketsList").innerHTML=
+   '<div class="empty">تعذر تحميل الطلبات. تأكد من قواعد Firestore.</div>';
+ }
+}
+
+function renderSupportTickets(){
+ const box=el("supportTicketsList");
+
+ if(!supportTicketsData.length){
+  box.innerHTML=
+   '<div class="empty"><div class="empty-icon">📩</div>لم ترسل أي طلب دعم حتى الآن.</div>';
+  return;
+ }
+
+ box.innerHTML=supportTicketsData.map(t=>{
+  return `
+   <div class="support-ticket">
+    <div class="support-ticket-top">
+     <span class="ticket-status ${ticketStatusClass(t.status)}">
+      ${escapeHTML(ticketStatusText(t.status))}
+     </span>
+     <span style="font-size:11px;color:#8290a4">
+      ${escapeHTML(t.category||"دعم فني")}
+     </span>
+    </div>
+    <h3>${escapeHTML(t.title||"طلب دعم")}</h3>
+    <p>${escapeHTML((t.details||"").slice(0,100))}</p>
+    <button class="secondary full" style="margin-top:12px"
+     onclick="openSupportTicket('${escapeHTML(t.id)}')">
+     فتح المحادثة
+    </button>
+   </div>
+  `;
+ }).join("");
+}
+
+async function createSupportTicket(){
+ if(!currentUser){openAuth();return}
+
+ const category=el("ticketCategory").value;
+ const title=el("ticketTitle").value.trim();
+ const details=el("ticketDetails").value.trim();
+
+ if(!category||!title||!details){
+  showTicketCreateMessage("من فضلك أكمل جميع البيانات.");
+  return;
+ }
+
+ const btn=el("sendTicketBtn");
+ btn.disabled=true;
+ btn.textContent="جاري الإرسال...";
+
+ try{
+  const docRef=db.collection("supportTickets").doc();
+
+  await docRef.set({
+   studentId:currentUser.uid,
+   studentName:userData.name||"طالب",
+   email:currentUser.email||"",
+   category:category,
+   title:title,
+   details:details,
+   status:"new",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  showTicketCreateMessage("تم إرسال طلب الدعم بنجاح.",false);
+
+  setTimeout(()=>{
+   backToSupport();
+  },900);
+
+ }catch(error){
+  console.error("create ticket",error);
+  showTicketCreateMessage("تعذر إرسال الطلب. تأكد من قواعد Firestore واتصال الإنترنت.");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="إرسال الطلب";
+ }
+}
+
+async function openSupportTicket(ticketId){
+ if(!currentUser)return;
+
+ const ticket=supportTicketsData.find(t=>t.id===ticketId);
+ if(!ticket)return;
+
+ currentTicketId=ticketId;
+
+ el("supportHome").classList.add("hidden");
+ el("supportNew").classList.add("hidden");
+ el("supportChatView").classList.remove("hidden");
+
+ el("chatTicketTitle").textContent=ticket.title||"محادثة الدعم";
+ el("chatTicketStatus").textContent=ticketStatusText(ticket.status);
+ el("chatTicketStatus").className=
+  "ticket-status "+ticketStatusClass(ticket.status);
+
+ const isClosed=ticket.status==="closed";
+ el("supportReplyArea").classList.toggle("hidden",isClosed);
+
+ el("supportChatMessages").innerHTML=
+  '<div class="support-chat-empty">جاري تحميل المحادثة...</div>';
+
+ showSupportReplyMessage("");
+ stopSupportMessagesListener();
+
+ supportMessagesListener=db.collection("supportTickets")
+  .doc(ticketId)
+  .collection("messages")
+  .orderBy("createdAt","asc")
+  .onSnapshot(snapshot=>{
+   renderSupportMessages(snapshot);
+  },error=>{
+   console.error("messages listener",error);
+   el("supportChatMessages").innerHTML=
+    '<div class="support-chat-empty">تعذر تحميل الرسائل. تأكد من قواعد Firestore.</div>';
+  });
+}
+
+function renderSupportMessages(snapshot){
+ const box=el("supportChatMessages");
+
+ if(snapshot.empty){
+  box.innerHTML='<div class="support-chat-empty">لا توجد رسائل بعد. اكتب رسالتك لفريق الدعم.</div>';
+  return;
+ }
+
+ box.innerHTML=snapshot.docs.map(doc=>{
+  const m=doc.data();
+  const isStudent=m.senderRole==="student";
+  let date="";
+
+  if(m.createdAt&&m.createdAt.toDate){
+   date=m.createdAt.toDate().toLocaleString("ar-EG");
+  }
+
+  return `
+   <div class="support-message ${isStudent?"student":"admin"}">
+    <strong>${isStudent?"أنت":"فريق الدعم"}</strong>
+    <div>${escapeHTML(m.message||"")}</div>
+    <small>${escapeHTML(date)}</small>
+   </div>
+  `;
+ }).join("");
+
+ box.scrollTop=box.scrollHeight;
+}
+
+async function sendSupportReply(){
+ if(!currentUser||!currentTicketId)return;
+
+ const message=el("supportReplyText").value.trim();
+ if(!message){
+  showSupportReplyMessage("اكتب رسالتك أولاً.");
+  return;
+ }
+
+ const btn=el("sendSupportReplyBtn");
+ btn.disabled=true;
+ btn.textContent="جاري الإرسال...";
+ try{
+  await db.collection("supportTickets").doc(currentTicketId)
+   .collection("messages").add({
+    senderId:currentUser.uid,
+    senderRole:"student",
+    message:message,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+  el("supportReplyText").value="";
+  showSupportReplyMessage("تم إرسال رسالتك.",false);
+ }catch(error){
+  console.error("send support reply",error);
+  showSupportReplyMessage("تعذر إرسال الرسالة. راجع اتصال الإنترنت وقواعد Firestore.");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="إرسال الرسالة";
+ }
+}
+
+function stopSupportMessagesListener(){
+ if(supportMessagesListener){
+  supportMessagesListener();
+  supportMessagesListener=null;
+ }
+}
+
+
+
+</script>
+</body>
+</html>
